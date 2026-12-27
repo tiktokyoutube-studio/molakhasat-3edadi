@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رياضيات تالتة إعدادي — الترم الأول ٢٠٢٦/٢٠٢٧</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f6f7fb; --card:#ffffff; --ink:#16202e; --dim:#5d6b80; --line:#e3e8f0;
+--a:#2f6df6; --a2:#eaf1ff; --b:#0f9d70; --b2:#e6f7f1; --c:#d97706; --c2:#fdf3e3;
+--d:#9333ea; --d2:#f5ecfe; --e:#e11d48; --e2:#fdeaef;
+--r:16px; --sh:0 2px 10px rgba(22,32,46,.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Tahoma",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 70px}
+header.top{background:linear-gradient(135deg,#16202e,#25374f 60%,#2f6df6);color:#fff;padding:26px 16px 22px;text-align:center}
+header.top h1{font-size:26px;line-height:1.5;font-weight:800}
+header.top p{color:#c9d6ea;font-size:14px;margin-top:6px}
+.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;font-size:12.5px;margin:10px 4px 0}
+nav.chips{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 12px;display:flex;gap:7px;overflow-x:auto;justify-content:flex-start}
+nav.chips a{flex:0 0 auto;scroll-margin-inline:12px;text-decoration:none;color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
+nav.chips a:active{background:var(--a);color:#fff;border-color:var(--a)}
+h2.unit{margin:34px 0 4px;font-size:21px;display:flex;align-items:center;gap:10px}
+h2.unit .n{background:var(--a);color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+h3.les{margin:26px 0 10px;font-size:18.5px;padding-right:12px;border-right:5px solid var(--a);line-height:1.6}
+h3.les span{color:var(--dim);font-size:13px;font-weight:600;display:block}
+p{margin:9px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px;box-shadow:var(--sh);margin:12px 0}
+ul,ol{margin:8px 22px 8px 0}
+li{margin:6px 0}
+b,strong{font-weight:800}
+.hl{background:#fff3bf;padding:0 4px;border-radius:4px}
+.f{display:block;background:var(--a2);border:1px dashed #b9cdf8;border-radius:12px;padding:11px 14px;margin:11px 0;font-size:18px;text-align:center;font-weight:700;letter-spacing:.2px}
+.f small{display:block;font-size:12.5px;font-weight:600;color:var(--dim);letter-spacing:0;margin-top:3px}
+.warn{background:var(--e2);border:1px solid #f7c3d0;border-right:5px solid var(--e);border-radius:12px;padding:11px 14px;margin:11px 0;font-size:15.5px}
+.warn b{color:var(--e)}
+.tip{background:var(--b2);border:1px solid #bfe9db;border-right:5px solid var(--b);border-radius:12px;padding:11px 14px;margin:11px 0;font-size:15.5px}
+.tip b{color:var(--b)}
+.ex{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:12px 0}
+.ex .q{font-weight:800;color:#1e3a8a;margin-bottom:4px}
+.ex .q::before{content:"مثال ";color:var(--a);font-size:13px;background:var(--a2);padding:1px 8px;border-radius:999px;margin-left:6px}
+.st{display:block;margin:3px 0;padding-right:16px;position:relative}
+.st::before{content:"◂";position:absolute;right:0;color:var(--a);font-size:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:9px 0}
+summary{cursor:pointer;font-weight:700;color:#1e3a8a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"؟ ";color:var(--a)}
+details[open] summary{margin-bottom:6px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+details .ans{color:#0b6b4f;font-weight:700}
+sup{font-size:.58em;line-height:0;vertical-align:.45em;color:#1d4ed8;font-weight:800;letter-spacing:0}
+sub{font-size:.58em;line-height:0;vertical-align:-.22em;color:#1d4ed8;font-weight:800}
+.f sup,.f sub{color:#1d4ed8}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+th{background:#eef3fd;font-weight:800;color:#1e3a8a}
+td.h{background:#fafbff;font-weight:700}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin:12px 0;text-align:center}
+.svgbox svg{max-width:100%;height:auto}
+.svgbox .cap{font-size:13px;color:var(--dim);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}body{font-size:16.5px}}
+.pill{display:inline-block;background:var(--d2);color:#6b21a8;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin:2px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.sheet h4{color:#1e3a8a;margin:10px 0 6px;font-size:15.5px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sheet code{display:block;font-family:inherit;background:#f4f7fd;border-radius:8px;padding:6px 9px;margin:5px 0;font-size:14.5px;font-weight:700;line-height:1.75;overflow-wrap:break-word}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+@keyframes swing{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-26deg)}}
+@keyframes grow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.anim1{transform-origin:60px 100px;animation:swing 3.2s ease-in-out infinite}
+.anim2{transform-origin:150px 60px;animation:grow 3.2s ease-in-out infinite}
+.anim3{stroke-dasharray:400;stroke-dashoffset:400;animation:dash 2.6s linear infinite alternate}
+.anim4{animation:float 3s ease-in-out infinite}
+@media print{nav.chips{display:none}body{background:#fff}.card,.sheet,details{box-shadow:none;break-inside:avoid}header.top{background:#16202e !important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>رياضيات — تالتة إعدادي<br>الترم الأول</h1>
+<p>شرح وملخصات المنهج كله في صفحة واحدة</p>
+<span class="badge">المنهج الجديد ٢٠٢٦/٢٠٢٧</span>
+<span class="badge">٤ وحدات · ١٥ درس</span>
+<span class="badge">شرح بسيط + أمثلة محلولة</span>
+</header>
+
+<nav class="chips">
+<a href="#u1">الأعداد والقوى</a>
+<a href="#u2">الجبر</a>
+<a href="#u3">الهندسة</a>
+<a href="#u4">الإحصاء</a>
+<a href="#laws">ورقة القوانين</a>
+<a href="#test">اختبر نفسك</a>
+</nav>
+
+<div class="wrap">
+
+<div class="card">
+<p><b>الصفحة دي إيه؟</b> كل دروس الرياضيات لتالتة إعدادي، الترم الأول، بالنظام الرسمي لكتاب الوزارة للعام ٢٠٢٦/٢٠٢٧: أربع وحدات و١٥ درس. كل درس فيه الشرح بالراحة، القانون في صندوق، ومثال محلول خطوة خطوة.</p>
+<p><b>إزاي تذاكر منها؟</b> اقرا الدرس → جرّب المثال بنفسك قبل ما تشوف الحل → افتح «اختبر نفسك» في الآخر. وفي آخر الصفحة «ورقة القوانين» تفضل معاك لحد الامتحان.</p>
+<div class="tip"><b>خد بالك:</b> المنهج ده منهج جديد (٢٠٢٦/٢٠٢٧) ومختلف عن منهج السنين اللي فاتت. لو حد إداك مذكرة قديمة فيها «العلاقات والدوال» أو «البعد بين نقطتين» على إنها منهجك، دي مش منهجك الحالي.</div>
+</div>
+
+<h2 class="unit" id="u1"><span class="n">١</span> الوحدة الأولى: الأعداد والعمليات عليها</h2>
+<p>الوحدة دي عن الأسس (القوى). أصلها كله فكرة واحدة: <span class="hl">الأس بيقولك الرقم مضروب في نفسه كام مرة</span>. وكل القوانين اللي جاية بتيجي من الفكرة دي.</p>
+
+<h3 class="les">١-١ قوى القوى <span>الدرس الأول</span></h3>
+<p>لو عندك قوة جوه قوة، زي (٢<sup>٣</sup>)<sup>٢</sup>، معناها: ٢<sup>٣</sup> مضروبة في نفسها مرتين. والنتيجة إن <b>الأسس بتتضرب في بعضها</b>.</p>
+<div class="f">(أ<sup>م</sup>)<sup>ن</sup> = أ<sup>م×ن</sup><small>قوة القوة: اضرب الأسين</small></div>
+<div class="ex">
+<div class="q">(٢<sup>٣</sup>)<sup>٢</sup></div>
+<span class="st">اضرب الأسين: ٣ × ٢ = ٦</span>
+<span class="st">يعني ٢<sup>٦</sup> = ٦٤</span>
+<span class="st">للتأكد: ٢<sup>٣</sup> = ٨، و٨ × ٨ = ٦٤ ✓</span>
+</div>
+<div class="ex">
+<div class="q">(س<sup>٤</sup>)<sup>٣</sup> × س<sup>٢</sup></div>
+<span class="st">(س<sup>٤</sup>)<sup>٣</sup> = س<sup>١٢</sup></span>
+<span class="st">س<sup>١٢</sup> × س<sup>٢</sup> = س<sup>١٤</sup> (في الضرب الأسس بتتجمع)</span>
+</div>
+<p><b>وباقي قوانين الأسس اللي هتحتاجها معاها:</b></p>
+<div class="f">أ<sup>م</sup> × أ<sup>ن</sup> = أ<sup>م+ن</sup> &nbsp;·&nbsp; أ<sup>م</sup> ÷ أ<sup>ن</sup> = أ<sup>م−ن</sup><small>الضرب: اجمع · القسمة: اطرح</small></div>
+<div class="f">(أ×ب)<sup>ن</sup> = أ<sup>ن</sup> × ب<sup>ن</sup> &nbsp;·&nbsp; (أ÷ب)<sup>ن</sup> = أ<sup>ن</sup> ÷ ب<sup>ن</sup><small>الأس بيتوزع على الضرب والقسمة</small></div>
+<div class="f">أ<sup>٠</sup> = ١ &nbsp;·&nbsp; أ<sup>−ن</sup> = ١ ÷ أ<sup>ن</sup><small>أ ≠ ٠</small></div>
+<div class="warn"><b>أشهر غلطة:</b> (٢س<sup>٢</sup>)<sup>٣</sup> مش ٢س<sup>٦</sup>. الأس بياخد الـ٢ كمان: (٢س<sup>٢</sup>)<sup>٣</sup> = ٢<sup>٣</sup> × س<sup>٦</sup> = <b>٨س<sup>٦</sup></b>.</div>
+<div class="ex">
+<div class="q">بسّط: (٣س<sup>٢</sup>ص)<sup>٢</sup> ÷ (٩س ص<sup>٣</sup>)</div>
+<span class="st">البسط: ٣<sup>٢</sup> × س<sup>٤</sup> × ص<sup>٢</sup> = ٩س<sup>٤</sup>ص<sup>٢</sup></span>
+<span class="st">اقسم: ٩ ÷ ٩ = ١</span>
+<span class="st">س: ٤ − ١ = ٣ → س<sup>٣</sup></span>
+<span class="st">ص: ٢ − ٣ = −١ → ص<sup>−١</sup> = ١/ص</span>
+<span class="st">النتيجة: <b>س<sup>٣</sup> / ص</b></span>
+</div>
+
+<h3 class="les">١-٢ المعادلات الأسية <span>الدرس التاني</span></h3>
+<p>المعادلة الأسية هي اللي <b>المجهول فيها في الأس</b>، زي ٢<sup>س</sup> = ٣٢. الحل كله بفكرة واحدة:</p>
+<div class="f">لو أ<sup>س</sup> = أ<sup>ص</sup> &nbsp;→&nbsp; س = ص<small>بشرط أ &gt; ٠ و أ ≠ ١</small></div>
+<p>يعني: <b>خلي الأساسين زي بعض، وبعدها ساوي الأسين</b>. المشكلة بتبقى في الخطوة الأولى: تحويل الرقم للأساس اللي إنت عايزه.</p>
+<div class="ex">
+<div class="q">٢<sup>س</sup> = ٣٢</div>
+<span class="st">٣٢ = ٢ × ٢ × ٢ × ٢ × ٢ = ٢<sup>٥</sup></span>
+<span class="st">٢<sup>س</sup> = ٢<sup>٥</sup> → س = ٥</span>
+</div>
+<div class="ex">
+<div class="q">٣<sup>س+١</sup> = ٨١</div>
+<span class="st">٨١ = ٣<sup>٤</sup></span>
+<span class="st">٣<sup>س+١</sup> = ٣<sup>٤</sup> → س + ١ = ٤ → س = ٣</span>
+</div>
+<div class="ex">
+<div class="q">٤<sup>س</sup> = ٨</div>
+<span class="st">الأساسين مختلفين، نوحدهم على ٢: ٤ = ٢<sup>٢</sup> و ٨ = ٢<sup>٣</sup></span>
+<span class="st">(٢<sup>٢</sup>)<sup>س</sup> = ٢<sup>٣</sup> → ٢<sup>٢س</sup> = ٢<sup>٣</sup></span>
+<span class="st">٢س = ٣ → س = ٣/٢</span>
+</div>
+<div class="ex">
+<div class="q">٩<sup>س</sup> = ١/٢٧</div>
+<span class="st">٩ = ٣<sup>٢</sup>، و ٢٧ = ٣<sup>٣</sup>، فـ ١/٢٧ = ٣<sup>−٣</sup></span>
+<span class="st">٣<sup>٢س</sup> = ٣<sup>−٣</sup> → ٢س = −٣ → س = −٣/٢</span>
+</div>
+<div class="ex">
+<div class="q">٢<sup>س+١</sup> + ٢<sup>س</sup> = ٢٤</div>
+<span class="st">خد ٢<sup>س</sup> عامل مشترك: ٢<sup>س</sup>(٢ + ١) = ٢٤</span>
+<span class="st">٢<sup>س</sup> × ٣ = ٢٤ → ٢<sup>س</sup> = ٨</span>
+<span class="st">٢<sup>س</sup> = ٢<sup>٣</sup> → س = ٣</span>
+</div>
+<div class="tip"><b>ترتيب الحل:</b> ١) فوّق القوة لو فيه قوس. ٢) خد العامل المشترك لو فيه جمع أو طرح. ٣) وحّد الأساس. ٤) ساوي الأسين.</div>
+
+<h2 class="unit" id="u2"><span class="n">٢</span> الوحدة الثانية: الجبر</h2>
+<p>الوحدة دي خمس دروس: الدالة التربيعية، أصفار كثيرات الحدود، والكسور الجبرية (تعريفها، مجالها، والعمليات عليها).</p>
+
+<h3 class="les">٢-١ الدالة التربيعية <span>الدرس التالت</span></h3>
+<p>الدالة التربيعية هي اللي أعلى أس فيها <b>٢</b>:</p>
+<div class="f">د(س) = أ س<sup>٢</sup> + ب س + ج &nbsp;،&nbsp; أ ≠ ٠</div>
+<p>الرسم بتاعها اسمه <b>قطع مكافئ</b>. لو أ موجب بيفتح لفوق وفيه <b>قيمة صغرى</b>، ولو أ سالب بيفتح لتحت وفيه <b>قيمة عظمى</b>.</p>
+<div class="f">س الرأس = −ب ÷ (٢أ) &nbsp;·&nbsp; محور التماثل: س = −ب ÷ (٢أ)<small>القيمة العظمى/الصغرى = د(س الرأس)</small></div>
+<p>وفي حاجتين بتسهّلوا الرسم: التقاطع مع محور الصادات عند النقطة <b>(٠، ج)</b>، والأصفار (لو موجودة) عند س اللي تخلي د(س) = ٠.</p>
+<div class="svgbox">
+<svg viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="قطع مكافئ يفتح لأعلى ورأسه أسفل نقطة">
+<line x1="20" y1="150" x2="300" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="160" y1="20" x2="160" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M60,30 Q160,200 260,30" fill="none" stroke="#2f6df6" stroke-width="3" class="anim3"/>
+<circle cx="160" cy="115" r="5" fill="#e11d48"/>
+<text x="168" y="128" font-size="12" fill="#e11d48" font-weight="bold">الرأس (٢، −١)</text>
+<text x="252" y="30" font-size="12" fill="#2f6df6" font-weight="bold">أ &gt; ٠</text>
+<text x="268" y="146" font-size="11" fill="#64748b">س</text>
+<text x="164" y="26" font-size="11" fill="#64748b">ص</text>
+</svg>
+<div class="cap">لما أ موجب: القطع بيفتح لفوق، والرأس هي أقل نقطة (قيمة صغرى)</div>
+</div>
+<div class="ex">
+<div class="q">ارسم د(س) = س<sup>٢</sup> − ٤س + ٣ وبَيِّن الرأس والقيمة الصغرى</div>
+<span class="st">أ = ١، ب = −٤، ج = ٣</span>
+<span class="st">س الرأس = −(−٤) ÷ (٢×١) = ٤ ÷ ٢ = ٢</span>
+<span class="st">ص الرأس = د(٢) = ٤ − ٨ + ٣ = −١ → الرأس (٢، −١)</span>
+<span class="st">أ موجب → دي قيمة <b>صغرى</b> = −١</span>
+<span class="st">التقاطع مع محور ص عند (٠، ٣)</span>
+<span class="st">الأصفار: س<sup>٢</sup> − ٤س + ٣ = (س − ١)(س − ٣) → س = ١ أو س = ٣</span>
+<span class="st">مدى الدالة: [−١، ∞)</span>
+</div>
+<div class="ex">
+<div class="q">د(س) = −٢س<sup>٢</sup> + ٤س</div>
+<span class="st">أ = −٢ (سالب) → بيفتح لتحت وفيه قيمة عظمى</span>
+<span class="st">س الرأس = −٤ ÷ (٢ × −٢) = −٤ ÷ −٤ = ١</span>
+<span class="st">د(١) = −٢ + ٤ = ٢ → <b>القيمة العظمى = ٢</b> عند س = ١</span>
+</div>
+<div class="warn"><b>خد بالك:</b> في القانون س = −ب ÷ (٢أ)، لو ب سالبة هتبقى الإشارة موجبة. اكتب القانون الأول وبعدين عوّض، متعوّضش في دماغك.</div>
+
+<h3 class="les">٢-٢ مجموعة الأصفار الحقيقية لدوال كثيرات الحدود <span>الدرس الرابع</span></h3>
+<p><b>الصفر</b> بتاع الدالة هو قيمة س اللي بتخلي د(س) = ٠. ولقيته = حل المعادلة. يعني «الأصفار» هي نفسها «الجذور».</p>
+<p>الطريقة الأساسية هي <b>التحليل</b>، وبعدها كل عامل تساويه بصفر:</p>
+<ul>
+<li><b>عامل مشترك:</b> س<sup>٣</sup> − ٤س = س(س<sup>٢</sup> − ٤) = س(س − ٢)(س + ٢)</li>
+<li><b>فرق مربعين:</b> س<sup>٢</sup> − ٩ = (س − ٣)(س + ٣)</li>
+<li><b>تجميع:</b> س<sup>٣</sup> + ٢س<sup>٢</sup> + س + ٢ = س<sup>٢</sup>(س + ٢) + (س + ٢) = (س + ٢)(س<sup>٢</sup> + ١)</li>
+<li><b>التحليل الثلاثي:</b> س<sup>٢</sup> − ٥س + ٦ = (س − ٢)(س − ٣)</li>
+</ul>
+<div class="ex">
+<div class="q">هات أصفار د(س) = س<sup>٣</sup> − ٤س</div>
+<span class="st">د(س) = س(س<sup>٢</sup> − ٤) = س(س − ٢)(س + ٢)</span>
+<span class="st">س = ٠ أو س = ٢ أو س = −٢</span>
+<span class="st">الأصفار: <b>{−٢، ٠، ٢}</b></span>
+</div>
+<p>ولو التحليل صعب، فيه <b>القانون العام</b> لأي معادلة من الدرجة التانية:</p>
+<div class="f">س = ( −ب ± √(ب<sup>٢</sup> − ٤أج) ) ÷ ٢أ<small>المميز = ب<sup>٢</sup> − ٤أج</small></div>
+<table>
+<tr><th>المميز</th><th>معناه</th><th>عدد الأصفار الحقيقية</th></tr>
+<tr><td class="h">موجب</td><td>تحت الجذر رقم موجب</td><td>صفرين مختلفين</td></tr>
+<tr><td class="h">= ٠</td><td>الجذر بيختفي</td><td>صفر واحد مكرر</td></tr>
+<tr><td class="h">سالب</td><td>مفيش جذر حقيقي للرقم السالب</td><td>مفيش أصفار حقيقية</td></tr>
+</table>
+<div class="ex">
+<div class="q">هات أصفار د(س) = س<sup>٢</sup> + ٢س − ٣</div>
+<span class="st">أ = ١، ب = ٢، ج = −٣</span>
+<span class="st">المميز = ٤ − ٤(١)(−٣) = ٤ + ١٢ = ١٦</span>
+<span class="st">س = (−٢ ± ٤) ÷ ٢ → س = ١ أو س = −٣</span>
+<span class="st">الأصفار: <b>{−٣، ١}</b></span>
+</div>
+<div class="tip"><b>قاعدة مفيدة:</b> عدد أصفار كثيرة الحدود الحقيقية <b>مش أكتر من درجتها</b>. دالة من الدرجة ٢ → أقصى عدد أصفار ٢. من الدرجة ٣ → أقصى عدد ٣.</div>
+
+<h3 class="les">٢-٣ دوال الكسور الجبرية النسبية <span>الدرس الخامس</span></h3>
+<p>دالة الكسر الجبري النسبي هي اللي <b>البسط والمقام فيها كثيرات حدود</b>، والمهم إن المقام فيه المتغير:</p>
+<div class="f">د(س) = البسط ÷ المقام &nbsp;،&nbsp; بشرط المقام ≠ ٠</div>
+<p>الشرط ده هو أهم حاجة في الدرس: <b>أي قيمة س بتخلي المقام صفر بتخرج من المجال</b>.</p>
+<div class="ex">
+<div class="q">د(س) = (س + ١) ÷ (س − ٣)</div>
+<span class="st">المقام = ٠ لما س = ٣</span>
+<span class="st">المجال = ح − {٣} (كل الأعداد الحقيقية ما عدا ٣)</span>
+</div>
+<div class="ex">
+<div class="q">بسّط د(س) = (س<sup>٢</sup> − ٩) ÷ (س − ٣) واكتب مجالها</div>
+<span class="st">حلل البسط: س<sup>٢</sup> − ٩ = (س − ٣)(س + ٣)</span>
+<span class="st">اختصر (س − ٣) من البسط والمقام → د(س) = س + ٣</span>
+<span class="st">بس المجال لسه زي ما هو: <b>ح − {٣}</b>، لأن س = ٣ مش موجودة في الأصل</span>
+</div>
+<div class="warn"><b>غلطة شائعة:</b> بعد الاختصار تكتب المجال = ح. لأ. الاختصار بيسهّل الشكل، لكن <b>المجال بيتحدد من الصورة الأصلية قبل الاختصار</b>.</div>
+
+<h3 class="les">٢-٤ المجال المشترك وتساوي دوال الكسور الجبرية النسبية <span>الدرس السادس</span></h3>
+<p>لو عندك دالتين، <b>المجال المشترك</b> هو القيم اللي تنفع للاتنين مع بعض، يعني <b>تقاطع</b> المجالين: كل قيم س اللي بتخلي المقامين مش صفر.</p>
+<div class="ex">
+<div class="q">د(س) = س ÷ (س − ١) &nbsp;و&nbsp; هـ(س) = (س + ٢) ÷ (س − ٣)</div>
+<span class="st">مجال د = ح − {١}</span>
+<span class="st">مجال هـ = ح − {٣}</span>
+<span class="st">المجال المشترك = ح − {١، ٣}</span>
+</div>
+<p><b>تساوي دالتين:</b> الدالتان متساويتان لو كان لهم <b>نفس المجال</b> و<b>نفس القيمة</b> عند كل س في المجال.</p>
+<div class="ex">
+<div class="q">هل د(س) = (س<sup>٢</sup> − ١) ÷ (س − ١) تساوي هـ(س) = س + ١ ؟</div>
+<span class="st">د(س) = (س − ١)(س + ١) ÷ (س − ١) = س + ١ في الشكل</span>
+<span class="st">لكن مجال د = ح − {١}، ومجال هـ = ح</span>
+<span class="st">المجالين مختلفين → <b>الدالتين مش متساويتين</b></span>
+</div>
+
+<h3 class="les">٢-٥ العمليات على الكسور الجبرية النسبية <span>الدرس السابع</span></h3>
+<p>نفس قواعد الكسور العادية، بس بالحروف: <b>حلّل الأول، بعدين اشتغل</b>.</p>
+<div class="grid2">
+<div class="card"><b>جمع وطرح</b><p>وحّد المقامات (هات المقام المشترك)، وبعدين اجمع البسط.</p></div>
+<div class="card"><b>ضرب</b><p>بسط × بسط، ومقام × مقام، واختصر قبل الضرب لو تقدر.</p></div>
+<div class="card"><b>قسمة</b><p>اضرب في <b>مقلوب</b> الكسر التاني.</p></div>
+<div class="card"><b>شرط دائم</b><p>اكتب دايماً المقام ≠ ٠، واذكر المجال في آخر الحل.</p></div>
+</div>
+<div class="ex">
+<div class="q">اجمع: ١ ÷ (س − ١) &nbsp;+&nbsp; ١ ÷ (س + ١)</div>
+<span class="st">المقام المشترك = (س − ١)(س + ١)</span>
+<span class="st">البسط = (س + ١) + (س − ١) = ٢س</span>
+<span class="st">النتيجة = <b>٢س ÷ (س<sup>٢</sup> − ١)</b> &nbsp;،&nbsp; س ≠ ١، س ≠ −١</span>
+</div>
+<div class="ex">
+<div class="q">اقسم: (س<sup>٢</sup> − ٤) ÷ (س + ٢) على (س − ٢)</div>
+<span class="st">الكسر التاني = (س − ٢) ÷ ١، فبنضرب في مقلوبه: (س<sup>٢</sup> − ٤)/(س + ٢) × ١/(س − ٢)</span>
+<span class="st">حلل: (س − ٢)(س + ٢)/(س + ٢) × ١/(س − ٢)</span>
+<span class="st">اختصار (س + ٢) و (س − ٢) → الناتج <b>١</b> ، بشرط س ≠ ٢، س ≠ −٢</span>
+</div>
+
+<h2 class="unit" id="u3"><span class="n">٣</span> الوحدة الثالثة: الهندسة</h2>
+<p>الوحدة دي سبع دروس: تشابه المضلعات، تشابه المثلثات، التمدد، النسب المثلثية، الزوايا الخاصة، ميل المستقيم، ومعادلة الخط المستقيم.</p>
+
+<h3 class="les">٣-١ تشابه المضلعات <span>الدرس التامن</span></h3>
+<p>مضلعان متشابهان يعني: <b>نفس الشكل</b> (مش نفس الحجم بالضرورة)، وفيه شرطين لازم الاتنين يتحققوا:</p>
+<ul>
+<li>الزوايا المتناظرة <b>متساوية</b>.</li>
+<li>الأضلاع المتناظرة <b>متناسبة</b> (نسبة ثابتة).</li>
+</ul>
+<div class="f">معامل التشابه ك = ضلع في الأول ÷ الضلع المناظر ليه في التاني</div>
+<div class="svgbox">
+<svg viewBox="0 0 320 170" width="320" height="170" role="img" aria-label="مثلثان متشابهان، الصغير جوه الكبير">
+<polygon points="30,150 110,150 110,90" fill="#eaf1ff" stroke="#2f6df6" stroke-width="2.5"/>
+<polygon points="30,150 190,150 190,30" fill="none" stroke="#0f9d70" stroke-width="2.5" class="anim2" style="transform-origin:30px 150px"/>
+<text x="40" y="168" font-size="11.5" fill="#2f6df6" font-weight="bold">المثلث الصغير</text>
+<text x="196" y="26" font-size="11.5" fill="#0f9d70" font-weight="bold">ك = ٢</text>
+</svg>
+<div class="cap">نفس الزوايا، والأضلاع مضروبة في نفس الرقم = تشابه</div>
+</div>
+<p>وفيه علاقتين مهمين جداً بين المحيط والمساحة:</p>
+<div class="f">نسبة المحيطين = ك &nbsp;·&nbsp; نسبة المساحتين = ك<sup>٢</sup><small>المساحة بتتغير بمربع معامل التشابه</small></div>
+<div class="ex">
+<div class="q">مستطيل ٣ × ٤ ومستطيل ٦ × ٨</div>
+<span class="st">ك = ٦ ÷ ٣ = ٢ (ونفس النسبة في الضلع التاني: ٨ ÷ ٤ = ٢ ✓)</span>
+<span class="st">المحيط الأول = ١٤، والتاني = ٢٨ → النسبة ٢ = ك ✓</span>
+<span class="st">المساحة الأولى = ١٢، والتانية = ٤٨ → النسبة ٤ = ك<sup>٢</sup> ✓</span>
+</div>
+<div class="warn"><b>غلطة شائعة:</b> لو الأضلاع اتضاعفت، المساحة بتبقى <b>٤ أضعاف</b> مش ضعفين.</div>
+
+<h3 class="les">٣-٢ تشابه المثلثات <span>الدرس التاسع</span></h3>
+<p>المثلثات أسهل من المضلعات، لأن مش لازم تتحقق من كل الزوايا وكل الأضلاع. فيه <b>ثلاث حالات</b>:</p>
+<table>
+<tr><th>الحالة</th><th>الشرط</th></tr>
+<tr><td class="h">زاويتان (زاويتين)</td><td>زاويتان في الأول = زاويتين في التاني</td></tr>
+<tr><td class="h">ضلعان والزاوية المحصورة</td><td>ضلعان متناسبان والزاوية اللي بينهم متساوية</td></tr>
+<tr><td class="h">الأضلاع الثلاثة</td><td>الأضلاع الثلاثة متناسبة</td></tr>
+</table>
+<div class="ex">
+<div class="q">مثلث زواياه ٦٠° و٤٠°، ومثلث تاني زواياه ٤٠° و٨٠°. متشابهين؟</div>
+<span class="st">زاوية التالت في الأول = ١٨٠ − ٦٠ − ٤٠ = ٨٠°</span>
+<span class="st">يبقى الزوايا: (٦٠، ٤٠، ٨٠) و(٤٠، ٨٠، ٦٠) → نفس الزوايا</span>
+<span class="st">→ <b>متشابهان</b> بحالة زاويتين</span>
+</div>
+<div class="ex">
+<div class="q">مثلثان متشابهان، ضلع في الأول ٦ سم ومناظره في التاني ٩ سم، وضلع تاني في الأول ١٢ سم. هات مناظره</div>
+<span class="st">التناسب: ٦ ÷ ٩ = ١٢ ÷ س</span>
+<span class="st">٦س = ١٠٨ → س = ١٨ سم</span>
+</div>
+<div class="tip"><b>استخدام عملي:</b> التشابه بيستخدم لإيجاد أطوال مش ممكن تقيسها (ارتفاع شجرة من طول ظلها، عرض نهر، ارتفاع عمارة).</div>
+
+<h3 class="les">٣-٣ التمدد <span>الدرس العاشر</span></h3>
+<p>التمدد تكبير أو تصغير شكل مع الحفاظ على شكله، من نقطة ثابتة (مركز التمدد) بمعامل اسمه <b>ك</b>. ولو المركز نقطة الأصل، القانون بسيط جداً:</p>
+<div class="f">(س ، ص) &nbsp;→&nbsp; (ك س ، ك ص)</div>
+<table>
+<tr><th>قيمة ك</th><th>النتيجة</th></tr>
+<tr><td class="h">ك &gt; ١</td><td>تكبير (الشكل بيكبر)</td></tr>
+<tr><td class="h">٠ &lt; ك &lt; ١</td><td>تصغير (الشكل بيصغر)</td></tr>
+<tr><td class="h">ك = ١</td><td>الشكل زي ما هو</td></tr>
+<tr><td class="h">ك سالبة</td><td>الشكل بيتقلب على الجهة المقابلة + تمدد</td></tr>
+</table>
+<div class="ex">
+<div class="q">مدّد النقطة أ(٢، ٣) بمعامل ك = ٣</div>
+<span class="st">أ' = (٣ × ٢ ، ٣ × ٣) = <b>(٦، ٩)</b></span>
+</div>
+<div class="ex">
+<div class="q">مدّد النقطة ب(−٤، ٦) بمعامل ك = ١/٢</div>
+<span class="st">ب' = (−٢ ، ٣)</span>
+</div>
+<div class="tip"><b>علاقة بالمساحة:</b> لو معامل التمدد ك، مساحة الصورة = ك<sup>٢</sup> × المساحة الأصلية. نفس قاعدة التشابه.</div>
+
+<h3 class="les">٣-٤ النسب المثلثية للزاوية الحادة <span>الدرس الحداشر</span></h3>
+<p>في أي مثلث قائم، لو خدت زاوية حادة، الأضلاع بتتسمى بالنسبة ليها: <b>المقابل</b> (اللي قصادها)، <b>المجاور</b> (اللي جنبها مش الوتر)، و<b>الوتر</b> (أطول ضلع، قصاد القائمة). والنسب الثلاثة:</p>
+<div class="f">جا θ = المقابل ÷ الوتر<small>sin</small></div>
+<div class="f">جتا θ = المجاور ÷ الوتر<small>cos</small></div>
+<div class="f">ظا θ = المقابل ÷ المجاور<small>tan</small></div>
+<div class="svgbox">
+<svg viewBox="0 0 300 180" width="300" height="180" role="img" aria-label="مثلث قائم الزاوية بزاوية حادة ثيتا">
+<polygon points="40,150 240,150 240,40" fill="#e6f7f1" stroke="#0f9d70" stroke-width="2.5"/>
+<rect x="222" y="132" width="18" height="18" fill="none" stroke="#0f9d70" stroke-width="2"/>
+<path d="M40,150 m 40,0 a 40,40 0 0 0 -8,-25" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+<text x="78" y="142" font-size="13" fill="#e11d48" font-weight="bold">θ</text>
+<text x="130" y="168" font-size="12.5" fill="#16202e" font-weight="bold">المجاور</text>
+<text x="248" y="100" font-size="12.5" fill="#16202e" font-weight="bold">المقابل</text>
+<text x="118" y="88" font-size="12.5" fill="#2f6df6" font-weight="bold" transform="rotate(-28 118 88)">الوتر</text>
+</svg>
+<div class="cap">جا = المقابل/الوتر · جتا = المجاور/الوتر · ظا = المقابل/المجاور</div>
+</div>
+<div class="ex">
+<div class="q">مثلث قائم أضلاعه ٣، ٤، ٥ (الوتر ٥). هات النسب المثلثية للزاوية اللي قصاد الضلع ٣</div>
+<span class="st">جا θ = ٣/٥</span>
+<span class="st">جتا θ = ٤/٥</span>
+<span class="st">ظا θ = ٣/٤</span>
+</div>
+<div class="ex">
+<div class="q">مثلث قائم، الزاوية ٣٠° والوتر ١٠ سم. هات الضلع المقابل للزاوية</div>
+<span class="st">جا ٣٠ = المقابل ÷ ١٠</span>
+<span class="st">المقابل = ١٠ × جا ٣٠ = ١٠ × ٠.٥ = <b>٥ سم</b></span>
+</div>
+<p><b>ولإيجاد الزاوية</b> لو معاك النسبة: تستخدم الحاسبة بالعكس (shift + sin أو cos أو tan).</p>
+<div class="ex">
+<div class="q">جا θ = ٠.٥. هات θ</div>
+<span class="st">θ = جا<sup>−١</sup>(٠.٥) = <b>٣٠°</b></span>
+</div>
+<div class="tip"><b>علاقات بتيجي في الامتحان:</b> جا(٩٠ − θ) = جتا θ &nbsp;،&nbsp; جتا(٩٠ − θ) = جا θ &nbsp;،&nbsp; ظا θ = جا θ ÷ جتا θ</div>
+
+<h3 class="les">٣-٥ النسب المثلثية لبعض الزوايا الخاصة <span>الدرس الاتناشر</span></h3>
+<p>زوايا ٣٠° و٤٥° و٦٠° بتتكرر كتير، ونسبها أرقام ثابتة لازم تحفظها أو تعرف تستنتجها بسرعة.</p>
+<table>
+<tr><th>الزاوية</th><th>جا</th><th>جتا</th><th>ظا</th></tr>
+<tr><td class="h">٣٠°</td><td>١/٢</td><td>√٣/٢</td><td>١/√٣ (= √٣/٣)</td></tr>
+<tr><td class="h">٤٥°</td><td>√٢/٢</td><td>√٢/٢</td><td>١</td></tr>
+<tr><td class="h">٦٠°</td><td>√٣/٢</td><td>١/٢</td><td>√٣</td></tr>
+</table>
+<p><b>منين جت؟</b> من مثلثين بسيطين:</p>
+<ul>
+<li><b>مثلث ٤٥-٤٥-٩٠:</b> ضلعاه ١ و١ والوتر √٢. فـ جا ٤٥ = ١/√٢ = √٢/٢.</li>
+<li><b>مثلث ٣٠-٦٠-٩٠:</b> نص مثلث متساوي الأضلاع، أضلاعه ١، √٣، ٢. منه تطلع نسب ٣٠ و٦٠ كلها.</li>
+</ul>
+<div class="ex">
+<div class="q">هات قيمة: جا ٣٠ + جتا ٦٠</div>
+<span class="st">جا ٣٠ = ١/٢، جتا ٦٠ = ١/٢</span>
+<span class="st">المجموع = <b>١</b></span>
+</div>
+<div class="ex">
+<div class="q">هات قيمة: ظا ٤٥ × جا ٣٠ + جتا ٤٥</div>
+<span class="st">ظا ٤٥ = ١، جا ٣٠ = ١/٢ → ١ × ١/٢ = ١/٢</span>
+<span class="st">جتا ٤٥ = √٢/٢</span>
+<span class="st">الناتج = <b>١/٢ + √٢/٢</b></span>
+</div>
+<div class="warn"><b>خد بالك:</b> جا ٦٠ = جتا ٣٠، و جا ٣٠ = جتا ٦٠. دي أسرع طريقة تتأكد بيها إنك حافظ صح.</div>
+
+<h3 class="les">٣-٦ العلاقة بين ميلَي المستقيمين المتوازيين والمتعامدين <span>الدرس التلاتاشر</span></h3>
+<p><b>الميل</b> بيقيس انحدار الخط. من نقطتين:</p>
+<div class="f">م = (ص<sub>٢</sub> − ص<sub>١</sub>) ÷ (س<sub>٢</sub> − س<sub>١</sub>)</div>
+<p>ومن معادلة الخط في الصورة العامة أ س + ب ص + ج = ٠:</p>
+<div class="f">م = − أ ÷ ب</div>
+<div class="f">متوازيان: م<sub>١</sub> = م<sub>٢</sub> &nbsp;·&nbsp; متعامدان: م<sub>١</sub> × م<sub>٢</sub> = −١<small>يعني م<sub>٢</sub> = −١ ÷ م<sub>١</sub></small></div>
+<div class="ex">
+<div class="q">مستقيم ميله ٢. هات ميل المستقيم الموازي ليه وميل العمودي عليه</div>
+<span class="st">الموازي: م = ٢</span>
+<span class="st">العمودي: م = −١ ÷ ٢ = −١/٢</span>
+</div>
+<div class="ex">
+<div class="q">هات ميل المستقيم ٢س + ٣ص − ٦ = ٠، وبعدين ميل العمودي عليه</div>
+<span class="st">أ = ٢، ب = ٣ → م = −٢/٣</span>
+<span class="st">العمودي: −١ ÷ (−٢/٣) = ٣/٢</span>
+</div>
+<div class="warn"><b>تنبيه:</b> الخط الأفقي ميله صفر، والخط الرأسي <b>مالهوش ميل</b> (لأن س<sub>٢</sub> − س<sub>١</sub> = ٠، والقسمة على صفر مرفوضة).</div>
+
+<h3 class="les">٣-٧ معادلة الخط المستقيم <span>الدرس الرابع عشر</span></h3>
+<p>أشهر صورة لمعادلة الخط:</p>
+<div class="f">ص = م س + ج<small>م = الميل · ج = الجزء المقطوع من محور الصادات</small></div>
+<p>ولو معاك الميل ونقطة على الخط، استخدم:</p>
+<div class="f">ص − ص<sub>١</sub> = م (س − س<sub>١</sub>)</div>
+<div class="ex">
+<div class="q">هات معادلة الخط اللي ميله ٣ وبيعدي على النقطة (٢، ١)</div>
+<span class="st">ص − ١ = ٣(س − ٢)</span>
+<span class="st">ص − ١ = ٣س − ٦</span>
+<span class="st">ص = ٣س − ٥ ← الصورة ص = م س + ج</span>
+<span class="st">وبالصورة العامة: ٣س − ص − ٥ = ٠</span>
+</div>
+<div class="ex">
+<div class="q">هات معادلة الخط اللي بيعدي على (١، ٢) و(٣، ٨)</div>
+<span class="st">م = (٨ − ٢) ÷ (٣ − ١) = ٦ ÷ ٢ = ٣</span>
+<span class="st">ص − ٢ = ٣(س − ١) → ص = ٣س − ١</span>
+<span class="st">للتحقق: عند س = ٣ → ص = ٨ ✓</span>
+</div>
+<div class="ex">
+<div class="q">هات معادلة الخط الموازي لـ ص = ٢س + ١ واللي بيعدي على (٠، ٤)</div>
+<span class="st">الموازي ليه نفس الميل: م = ٢</span>
+<span class="st">ج = ٤ (لأن النقطة على محور الصادات)</span>
+<span class="st">المعادلة: <b>ص = ٢س + ٤</b></span>
+</div>
+
+<h2 class="unit" id="u4"><span class="n">٤</span> الوحدة الرابعة: الإحصاء</h2>
+
+<h3 class="les">٤-١ مقاييس التشتت <span>الدرس الخمستاشر</span></h3>
+<p>المتوسط بيقولك «الرقم الوسط»، لكنه مش بيقولك إذا كانت الأرقام قريبة من بعضها ولا متباعدة. اللي بيقولك ده هو <b>التشتت</b>. ومقاييس التشتت في منهجك تلاتة: <b>المدى</b>، <b>التباين</b>، و<b>الانحراف المعياري</b>.</p>
+<div class="f">المدى = أكبر قيمة − أصغر قيمة<small>أسهل مقياس، لكنه بيتأثر بأي رقم شاذ</small></div>
+<div class="f">المتوسط = مجموع القيم ÷ عدد القيم</div>
+<div class="f">التباين = مجموع (س − المتوسط)<sup>٢</sup> ÷ ن<small>متوسط مربعات الانحرافات عن المتوسط</small></div>
+<div class="f">الانحراف المعياري = √التباين<small>أشهر مقياس، وليه نفس وحدة البيانات</small></div>
+<div class="ex">
+<div class="q">هات المدى والتباين والانحراف المعياري للقيم: ٤، ٦، ٨، ١٠، ١٢</div>
+<span class="st">المدى = ١٢ − ٤ = <b>٨</b></span>
+<span class="st">المتوسط = (٤ + ٦ + ٨ + ١٠ + ١٢) ÷ ٥ = ٤٠ ÷ ٥ = <b>٨</b></span>
+<span class="st">الانحرافات عن المتوسط: −٤، −٢، ٠، ٢، ٤</span>
+<span class="st">مربعاتها: ١٦، ٤، ٠، ٤، ١٦ → المجموع = ٤٠</span>
+<span class="st">التباين = ٤٠ ÷ ٥ = <b>٨</b></span>
+<span class="st">الانحراف المعياري = √٨ ≈ <b>٢.٨٣</b></span>
+</div>
+<div class="ex">
+<div class="q">نفس الحساب على: ٧، ٨، ٩</div>
+<span class="st">المتوسط = ٨</span>
+<span class="st">الانحرافات: −١، ٠، ١ → المربعات: ١، ٠، ١ → المجموع ٢</span>
+<span class="st">التباين = ٢ ÷ ٣ ≈ <b>٠.٦٧</b></span>
+<span class="st">الانحراف المعياري = √٠.٦٧ ≈ <b>٠.٨٢</b></span>
+<span class="st">لاحظ: التشتت هنا أصغر بكتير، لأن الأرقام قريبة من بعضها</span>
+</div>
+<p>ولو البيانات في <b>جدول تكراري</b>، القانون بيتعدل بسيط: كل انحراف بيتضرب في تكراره، والمجموع بيتقسم على مجموع التكرارات.</p>
+<div class="f">التباين = مجموع (ت × (س − المتوسط)<sup>٢</sup>) ÷ مجموع ت<small>والمتوسط = مجموع (ت × س) ÷ مجموع ت</small></div>
+<div class="ex">
+<div class="q">جدول: القيمة ٢ تكرارها ١، القيمة ٤ تكرارها ٢، القيمة ٦ تكرارها ١</div>
+<span class="st">مجموع ت = ٤</span>
+<span class="st">مجموع (ت × س) = ٢ + ٨ + ٦ = ١٦ → المتوسط = ١٦ ÷ ٤ = ٤</span>
+<span class="st">الانحرافات: ٢ − ٤ = −٢ (ت ١)، ٤ − ٤ = ٠ (ت ٢)، ٦ − ٤ = ٢ (ت ١)</span>
+<span class="st">مجموع (ت × الانحراف<sup>٢</sup>) = ١×٤ + ٢×٠ + ١×٤ = ٨</span>
+<span class="st">التباين = ٨ ÷ ٤ = <b>٢</b> → الانحراف المعياري = √٢ ≈ <b>١.٤١</b></span>
+</div>
+<div class="tip"><b>المعنى بكلام بسيط:</b> انحراف معياري كبير = البيانات متفرقة وبعيدة عن المتوسط. انحراف صغير = البيانات قريبة ومتجمعة. ولو الانحراف = صفر، يبقى كل القيم متساوية.</div>
+<div class="warn"><b>خد بالك:</b> الانحراف المعياري بيتقاس بنفس وحدة البيانات (لو الدرجات بدرجات، الانحراف بدرجات)، لكن التباين بوحدة مربعة. عشان كده الانحراف المعياري أسهل في التفسير.</div>
+
+<h2 class="unit" id="laws"><span class="n">★</span> ورقة القوانين — كل حاجة في صفحة</h2>
+<div class="sheet">
+<h4>الأسس</h4>
+<code>أ<sup>م</sup> × أ<sup>ن</sup> = أ<sup>م+ن</sup> &nbsp; | &nbsp; أ<sup>م</sup> ÷ أ<sup>ن</sup> = أ<sup>م−ن</sup></code>
+<code>(أ<sup>م</sup>)<sup>ن</sup> = أ<sup>م ن</sup> &nbsp; | &nbsp; (أ ب)<sup>ن</sup> = أ<sup>ن</sup> ب<sup>ن</sup></code>
+<code>أ<sup>٠</sup> = ١ &nbsp; | &nbsp; أ<sup>−ن</sup> = ١ ÷ أ<sup>ن</sup></code>
+<h4>الدالة التربيعية</h4>
+<code>د(س) = أ س<sup>٢</sup> + ب س + ج</code>
+<code>س الرأس = −ب ÷ ٢أ &nbsp; | &nbsp; محور التماثل: س = −ب ÷ ٢أ</code>
+<code>التقاطع مع محور ص: (٠ ، ج)</code>
+<h4>أصفار كثيرات الحدود</h4>
+<code>س = (−ب ± √(ب<sup>٢</sup> − ٤أج)) ÷ ٢أ</code>
+<code>المميز ب<sup>٢</sup> − ٤أج: موجب → صفرين · صفر → صفر مكرر · سالب → مفيش</code>
+<h4>الكسور الجبرية</h4>
+<code>المجال: المقام ≠ ٠</code>
+<code>المجال المشترك = تقاطع المجالين</code>
+<h4>التشابه</h4>
+<code>ك = ضلع ÷ نظيره &nbsp; | &nbsp; المحيطين = ك &nbsp; | &nbsp; المساحتين = ك<sup>٢</sup></code>
+<h4>التمدد</h4>
+<code>(س ، ص) → (ك س ، ك ص)</code>
+<h4>حساب المثلثات</h4>
+<code>جا = المقابل ÷ الوتر &nbsp; | &nbsp; جتا = المجاور ÷ الوتر &nbsp; | &nbsp; ظا = المقابل ÷ المجاور</code>
+<code>جا٣٠ = ١/٢ &nbsp; جتا٣٠ = √٣/٢ &nbsp; ظا٣٠ = ١/√٣</code>
+<code>جا٤٥ = جتا٤٥ = √٢/٢ &nbsp; ظا٤٥ = ١</code>
+<code>جا٦٠ = √٣/٢ &nbsp; جتا٦٠ = ١/٢ &nbsp; ظا٦٠ = √٣</code>
+<code>جا(٩٠ − θ) = جتا θ</code>
+<h4>الهندسة التحليلية</h4>
+<code>م = (ص<sub>٢</sub> − ص<sub>١</sub>) ÷ (س<sub>٢</sub> − س<sub>١</sub>) &nbsp; | &nbsp; من أ س + ب ص + ج = ٠: م = −أ ÷ ب</code>
+<code>متوازيان: م<sub>١</sub> = م<sub>٢</sub> &nbsp; | &nbsp; متعامدان: م<sub>١</sub> × م<sub>٢</sub> = −١</code>
+<code>ص = م س + ج &nbsp; | &nbsp; ص − ص<sub>١</sub> = م(س − س<sub>١</sub>)</code>
+<h4>الإحصاء</h4>
+<code>المدى = أكبر − أصغر</code>
+<code>التباين = مجموع (س − المتوسط)<sup>٢</sup> ÷ ن &nbsp; | &nbsp; الانحراف المعياري = √التباين</code>
+</div>
+
+<h2 class="unit" id="test"><span class="n">؟</span> اختبر نفسك — ١٠ أسئلة</h2>
+<p>جرّب تحل الأول بنفسك، وبعدين افتح الإجابة. لو غلطت في سؤال، ارجع للدرس بتاعه.</p>
+
+<details><summary>بسّط: (٣س<sup>٢</sup>)<sup>٢</sup></summary>
+<div class="ans">٩س<sup>٤</sup> — لأن ٣<sup>٢</sup> = ٩، و(س<sup>٢</sup>)<sup>٢</sup> = س<sup>٤</sup>.</div></details>
+
+<details><summary>حل: ٢<sup>س</sup> = ٦٤</summary>
+<div class="ans">٦٤ = ٢<sup>٦</sup> → س = ٦.</div></details>
+
+<details><summary>حل: ٩<sup>س</sup> = ٢٧</summary>
+<div class="ans">٣<sup>٢س</sup> = ٣<sup>٣</sup> → ٢س = ٣ → س = ٣/٢.</div></details>
+
+<details><summary>هات رأس المنحنى د(س) = س<sup>٢</sup> − ٦س + ٥، وهل دي قيمة عظمى ولا صغرى؟</summary>
+<div class="ans">س الرأس = −(−٦) ÷ ٢ = ٣، ود(٣) = ٩ − ١٨ + ٥ = −٤. الرأس (٣، −٤)، وأ موجب → قيمة صغرى = −٤.</div></details>
+
+<details><summary>هات أصفار د(س) = س<sup>٢</sup> − ٧س + ١٢</summary>
+<div class="ans">(س − ٣)(س − ٤) → الأصفار {٣، ٤}.</div></details>
+
+<details><summary>اكتب مجال د(س) = (س + ٥) ÷ (س<sup>٢</sup> − ٤)</summary>
+<div class="ans">المقام = (س − ٢)(س + ٢) = ٠ عند س = ٢ أو −٢ → المجال = ح − {٢، −٢}.</div></details>
+
+<details><summary>مثلثان متشابهان بمعامل تشابه ٣. لو مساحة الأول ٥ سم<sup>٢</sup>، هات مساحة التاني</summary>
+<div class="ans">نسبة المساحتين = ك<sup>٢</sup> = ٩ → المساحة = ٥ × ٩ = ٤٥ سم<sup>٢</sup>.</div></details>
+
+<details><summary>هات قيمة: جا ٣٠ × جتا ٦٠ + ظا ٤٥</summary>
+<div class="ans">(١/٢ × ١/٢) + ١ = ١/٤ + ١ = ١.٢٥ (٥/٤).</div></details>
+
+<details><summary>مستقيم ميله −٣. هات ميل المستقيم المتعامد عليه</summary>
+<div class="ans">م<sub>٢</sub> = −١ ÷ (−٣) = ١/٣.</div></details>
+
+<details><summary>هات الانحراف المعياري للقيم: ٢، ٤، ٦</summary>
+<div class="ans">المتوسط = ٤، الانحرافات −٢، ٠، ٢ → المربعات ٤ + ٠ + ٤ = ٨ → التباين = ٨ ÷ ٣ ≈ ٢.٦٧ → الانحراف ≈ ١.٦٣.</div></details>
+
+<footer>
+<p>رياضيات — الصف الثالث الإعدادي · الترم الأول ٢٠٢٦/٢٠٢٧ · أربع وحدات و١٥ درس على ترتيب كتاب الوزارة</p>
+<p>الصفحة شغالة أوفلاين من غير نت · تقدر تطبعها أو تحفظها على الموبايل</p>
+</footer>
+</div>
+</body>
+</html>
